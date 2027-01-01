@@ -7,6 +7,8 @@
 // @include http://*.kingsage.*
 // @include https://*.kingsage.gameforge.com/*
 // @include https://*.kingsage.*
+// @match	http://*.kingsage.gameforge.com/*
+// @match	https://*.kingsage.gameforge.com/*
 // @exclude	http://support.*/*
 // @grant	none
 // ==/UserScript==
@@ -54,7 +56,6 @@ var es = {
     retrieve: 'Reponer tropas',
     onlyAbandoned: 'Solo colonias abandonadas',
     entries: 'Entradas',
-    noMatch: 'No hay coincidencia; pueblos disponibles ',
     abbr: 'S&iacute;mbolo',
     off: 'Ataque',
     def: 'Defensa',
@@ -63,7 +64,6 @@ var es = {
     stone: 'Piedra',
     wood: 'Madera',
     iron: 'Hierro',
-    arrival: 'Hora de llegada',
     nameCoords: 'Digite el Nombre del jugador o sus coordenadas',
     cancelAllDestroy: 'Cancelar cola de destrucción',
     researchMissingTroops: ' Investigar tropas faltantes',
@@ -96,7 +96,6 @@ var es = {
     highlightGroupsReplacementError: 'No disponible en modo Ausencia',
     bbCode: 'Mostrar como BB-Code',
     asBBCode: 'Como BB-Code',
-    bbCode: 'Mostrar com BB-Code',
     report_as_bb_code: 'BB-Code compacto',
     enableBBCodeExport: 'Activar exportar con BB-Code',
     exportBBCode: 'Exportar como BB-Code',
@@ -230,7 +229,6 @@ var es = {
     retrieve: 'Retrieve troops',
     onlyAbandoned: 'Only abandoned settlements',
     entries: 'Entries',
-    noMatch: 'No match found',
     abbr: 'Symbol',
     off: 'Offense',
     def: 'Defense',
@@ -239,7 +237,6 @@ var es = {
     stone: 'Stone',
     wood: 'Wood',
     iron: 'Ore',
-    arrival: 'Time of Arrival',
     nameCoords: 'Enter playername or coordinates',
     cancelAllDestroy: 'Cancel tear down queue',
     researchMissingTroops: 'Research missing troops',
@@ -272,7 +269,6 @@ var es = {
     highlightGroupsReplacementError: 'Not available when in holiday replacement',
     bbCode: 'BB-Code',
     asBBCode: 'As BB-Code',
-    bbCode: 'Show as BB-Code',
     report_as_bb_code: 'Short BB-Code',
     enableBBCodeExport: 'Enable BB-Code export',
     exportBBCode: 'Export settlements as BB-Code',
@@ -818,7 +814,7 @@ var es = {
     var tmp_attacks = {
     };
     $.each(attacks, function (villageId) {
-      village_attacks = attacks[villageId],
+      var village_attacks = attacks[villageId];
       tmp_attacks[villageId] = {
       },
       tmp_attacks[villageId].length = 0;
@@ -945,7 +941,7 @@ var es = {
     setTimeout(initSettings, 50),
     $('#kMp3_overlay, #kMp3_close').bind('click', exitSettings),
     $('#kMp3_reset_settings').bind('click', function () {
-      q = confirm(l.resetSettings + '?'),
+      var q = confirm(l.resetSettings + '?');
       q && ($.kMp3('saveKey', 'kMp3_user_settings', presets), exitSettings(), updateSettings())
     }),
     $('.kMp3-user-settings').on('change', 'input, select', function () {
@@ -1269,7 +1265,7 @@ function getMarketSession(village_id, target_x, target_y) {
         return '<span class="kMp3-color-validation"><span class="kMp3-icons kMp3-icon-valid"></span><span class="kMp3-icons kMp3-icon-invalid"></span></span>'
       },
       returnOptionsForObject: function (obj) {
-        out = '';
+        var out = '';
         for (var i in obj) obj.hasOwnProperty(i) && (out += '<option value="' + i + '">' + obj[i] + '</option>');
         return out
       },
@@ -1314,7 +1310,7 @@ function getMarketSession(village_id, target_x, target_y) {
       return o
     },
     highlightgroups: function (highlightgroups) {
-      var o = '' != av ? '<h2 id="groups_av" style="color:red; text-align: center;">' + highlightGroupsReplacementError + '</h2>' : '',
+      var o = '' != av ? '<h2 id="groups_av" style="color:red; text-align: center;">' + l.highlightGroupsReplacementError + '</h2>' : '',
       no = 1;
       for (var i in highlightgroups) highlightgroups.hasOwnProperty(i) && (o += '<div class="kMp3-paragraph" style="float: left; min-width: 250px; width: 25%">', o += '<h2>kMp3 ' + l.group + ' #' + no + '</h2><ul id="kMp3_highlightgroups_' + i + '_group"><li><span class="kMp3-width">' + l.name + ':</span><input id="kMp3_highlightgroups_' + i + '_name" size="5" maxlength="4" type="text" value="' + highlightgroups[i].name + '"></li>', o += '<li><span class="kMp3-width">' + l.color + ':</span><input class="kMp3_color" id="kMp3_highlightgroups_' + i + '_color" type="text" maxlength="7" size="9" value="' + highlightgroups[i].color + '"', o += 'style="text-transform: uppercase; background-color: ' + highlightgroups[i].color + '; color: ' + this.helper.getContrast(highlightgroups[i].color.substring(1)) + ';">' + this.helper.colorValidation() + '</li>', o += this.helper.returnHighlightGroups(i) + '</ul></div>', no++);
       return o
@@ -2091,7 +2087,7 @@ var cachedTable = $('table.borderlist').eq(2);
           });
         }
         function loadAlarmSettings(id) {
-          if ($.kMp3('loadKey', id) == true) $(id).attr('checked', true);
+          if ($.kMp3('loadKey', id) == true) $(id).prop('checked', true);
           $(document).on('change', id, function () {
             if (!this.checked) $('#grac_alarm_player') [0].pause();
             $.kMp3('saveKey', id, this.checked);
@@ -2099,7 +2095,7 @@ var cachedTable = $('table.borderlist').eq(2);
         }
         function loadWatchdogOptions() {
           if ($.kMp3('loadKey', 'grac_attacks_watchdog') == true) {
-            $('#grac_attacks_watchdog').attr('checked', true);
+            $('#grac_attacks_watchdog').prop('checked', true);
             watchdog = true;
           }
           $(document).on('change', '#grac_attacks_watchdog', function () {
@@ -2119,7 +2115,7 @@ var cachedTable = $('table.borderlist').eq(2);
         function loadFilterOptions() {
           if ($.kMp3('loadKey', 'grac_attacks_filter_alliance') && premium) {
             filters['alliance'] = true;
-            $('#grac_attacks_filter_alliance').attr('checked', true);
+            $('#grac_attacks_filter_alliance').prop('checked', true);
           }
           $('#grac_attacks_filter_text').on('input', function () {
             filters['text'] = this.value.toLowerCase();
@@ -2129,7 +2125,7 @@ var cachedTable = $('table.borderlist').eq(2);
             if (this.checked) {
               if (filters['defender']) {
                 filters['defender'] = false;
-                $('#grac_attacks_filter_defender').attr('checked', false);
+                $('#grac_attacks_filter_defender').prop('checked', false);
               }
               else filters['defender'] = true;
               filters['attacker'] = false;
@@ -2140,7 +2136,7 @@ var cachedTable = $('table.borderlist').eq(2);
             if (this.checked) {
               if (filters['attacker']) {
                 filters['attacker'] = false;
-                $('#grac_attacks_filter_attacker').attr('checked', false);
+                $('#grac_attacks_filter_attacker').prop('checked', false);
               }
               else filters['attacker'] = true;
               filters['defender'] = false;
@@ -2605,7 +2601,7 @@ var cachedTable = $('table.borderlist').eq(2);
                 if (!getAttackFromHistory(attack_details) ['ignored']) found_attacks.push(attack_details);
               }
             }
-            if (found_attacks.length > 0 && $('#grac_attacks_alarm_checkbox').attr('checked')) {
+            if (found_attacks.length > 0 && $('#grac_attacks_alarm_checkbox').prop('checked')) {
               displayIncomingAttacksBox(found_attacks);
               $('#grac_alarm_player') [0].load();
               $('#grac_alarm_player') [0].play();
@@ -2629,14 +2625,14 @@ var cachedTable = $('table.borderlist').eq(2);
           $('#grac_attacks_alarm_box').show();
         }
         function handleMotherCheckbox() {
-          if ($(this).attr('checked')) {
+          if ($(this).prop('checked')) {
             $('input:checkbox[name=grac_attacks_attack_checkbox]').each(function (_, elem) {
-              if ($(elem).is(':visible')) $(elem).attr('checked', true);
+              if ($(elem).is(':visible')) $(elem).prop('checked', true);
             })
           }
           else {
             $('input:checkbox[name=grac_attacks_attack_checkbox]').each(function (_, elem) {
-              if ($(elem).is(':visible')) $(elem).attr('checked', false);
+              if ($(elem).is(':visible')) $(elem).prop('checked', false);
             })
           }
         }
@@ -3231,7 +3227,7 @@ var cachedTable = $('table.borderlist').eq(2);
             }).click(function () {
               $(this).selectSettlement()
             }),
-            $('.kMp3_remove_selection').live('click', function () {
+            $(document).on('click', '.kMp3_remove_selection', function () {
               $(this).parent().parent().removeClass('kMp3_selected').end().end().fadeOut().remove()
             })
           }),
@@ -3332,7 +3328,7 @@ var cachedTable = $('table.borderlist').eq(2);
               var thread = $.kMp3('loadKey', 'kMp3_thread'),
               threadName = thread.name,
               mode = $('input[name="kMp3_sel_setts"]:checked').val(),
-              threadId = thread.id;
+              threadId = thread.id,
               playerName = $('table.borderlist').eq(2).find('tr:first').text().trim(),
               playerName = playerName.substring(playerName.indexOf(':') + 1),
               playerName = $.trim(playerName);
@@ -3438,7 +3434,7 @@ var cachedTable = $('table.borderlist').eq(2);
                     textoMarcados = textoMarcados + marcados[i].getAttribute('idcolonia') + ';';
             }
             document.querySelector('#txtIDSVillas').value = textoMarcados;
-          switchDisplay('village_drop_down');
+          typeof switchDisplay === 'function' && switchDisplay('village_drop_down');
         });
         }
         //Termina agregado 04/04/2022
@@ -3540,7 +3536,7 @@ var cachedTable = $('table.borderlist').eq(2);
         village_options,
         depo_100k = safe_depo < 100000 ? safe_depo : 100000,
         depo_200k = safe_depo < 200000 ? safe_depo : 200000,
-        return_href = '/game.php?village=' + source_village_id + '&s=build_barracks' + av;
+        return_href = '/game.php?village=' + source_village_id + '&s=build_barracks' + av,
         fill_100k = [
           depo_100k - stone,
           depo_100k - wood,
@@ -3661,7 +3657,7 @@ var cachedTable = $('table.borderlist').eq(2);
                     for (let konta=0; konta<colonias.length; konta++) {
                         if (colonias[konta].length == 7) {
                             var coords= colonias[konta].split("|")
-                            for (konta2=0; konta2<coloniasDeOrigen.length; konta2++) {
+                            for (let konta2=0; konta2<coloniasDeOrigen.length; konta2++) {
                                 listaDeLinks.push('/game.php?village=' + coloniasDeOrigen[konta2] + '&s=build_barracks&m=command&a=sendTroop&p=' + session + '&send_x=' + coords[0] + '&send_y=' + coords[1] + '&' + tipoDeOrden + '=1' + tipoDeTropaEnElAtaque)
                             }
                         }
@@ -3781,7 +3777,7 @@ var cachedTable = $('table.borderlist').eq(2);
           multiSendTroops(url, count, return_href);
         });
         //in the top // @require https://raw.githubusercontent.com/eligrey/FileSaver.js/master/FileSaver.js
-        if (saveAs != undefined) {
+        if (typeof saveAs === 'function') {
           $('table.borderlist').eq(2).before('<div id="download">Lets download all the protection times!</div>');
         }
         $('#download').click(function () {
@@ -4372,7 +4368,7 @@ var cachedTable = $('table.borderlist').eq(2);
             current.replaceWith(replacement)
           }),
           $('.contentpane').on('click', '.kMp3_massbuild', function () {
-            var url = $(this).data('url');
+            var url = $(this).data('url'),
             max = $(this).siblings('input').data('max'),
             levels = $(this).siblings('input').val(),
             levels = levels > max ? max : levels;
@@ -4469,7 +4465,7 @@ var cachedTable = $('table.borderlist').eq(2);
             k.modul.showAttacksOnMap && saved_attacks && attacks.hasOwnProperty(village) && $(this).attr('kMp3_villageId', village).parent().parent().attr('attacked', 'true')
           })
         }
-        var mapOptionActivated = mapOptionActivated = 'checked' == $('input[name="map_show_troups"]').attr('checked') ? !0 : !1;
+        var mapOptionActivated = $('input[name="map_show_troups"]').prop('checked') ? !0 : !1;
         if (k.modul.troopsOnMap && !mapOptionActivated) {
           $('body').append('<div id="kMp3_errorbox"></div>'),
           $('#kMp3_errorbox').html(0 == $('input[name="map_show_troups"]').length ? l.highlighttroopsError : l.highlighttroopsActivate)
@@ -4512,7 +4508,7 @@ var cachedTable = $('table.borderlist').eq(2);
               pulse(element)
             }, 800)
           }
-          if (mapStateChanges(), $('td[title], div[id*="minimap"]').live('click', mapStateChanges), k.modul.showAttacksOnMap && ($('body').append('<div id="kMp3_show_attack_info">\t\t\t\t\t\t<table>\t\t\t\t\t\t\t<tr><td id="n"></td><td align="right"><span class="click kMp3_mark" id="kMp3_close_attack_info">' + l.close + '</span></td></tr>\t\t\t\t\t\t\t<tr><td colspan="2"><u>' + l.attacker + '</u></td></tr>\t\t\t\t\t\t\t<tr><td>' + l.nick + ': </td><td id="p"></td></tr><tr><td>' + l.settlement + ': </td><td id="v"></td></tr>\t\t\t\t\t\t\t<tr><td>' + l.ally + ': </td><td id="a"></td></tr><tr><td>' + l.arrival + ': </td><td id="t"></td></tr>\t\t\t\t\t\t\t<tr><td>' + l.moreAttacks + ': </td><td id="m"></td></tr><tr><td id="s" colspan="2"></td></tr>\t\t\t\t\t\t</table></div>'), pulse('td[attacked*="true"]'), $('td[attacked*="true"]').live('mouseover', function () {
+          if (mapStateChanges(), $(document).on('click', 'td[title], div[id*="minimap"]', mapStateChanges), k.modul.showAttacksOnMap && ($('body').append('<div id="kMp3_show_attack_info">\t\t\t\t\t\t<table>\t\t\t\t\t\t\t<tr><td id="n"></td><td align="right"><span class="click kMp3_mark" id="kMp3_close_attack_info">' + l.close + '</span></td></tr>\t\t\t\t\t\t\t<tr><td colspan="2"><u>' + l.attacker + '</u></td></tr>\t\t\t\t\t\t\t<tr><td>' + l.nick + ': </td><td id="p"></td></tr><tr><td>' + l.settlement + ': </td><td id="v"></td></tr>\t\t\t\t\t\t\t<tr><td>' + l.ally + ': </td><td id="a"></td></tr><tr><td>' + l.arrival + ': </td><td id="t"></td></tr>\t\t\t\t\t\t\t<tr><td>' + l.moreAttacks + ': </td><td id="m"></td></tr><tr><td id="s" colspan="2"></td></tr>\t\t\t\t\t\t</table></div>'), pulse('td[attacked*="true"]'), $(document).on('mouseover', 'td[attacked*="true"]', function () {
             showAttackInformation($(this).find('a').attr('kMp3_villageid'))
           }), $('#kMp3_close_attack_info').bind('click', function () {
             $('#kMp3_show_attack_info').fadeOut()
@@ -4731,7 +4727,7 @@ var cachedTable = $('table.borderlist').eq(2);
           }
           var toggle = $(this).attr('toggle'),
           selection = $(selector($(this).attr('rel'))).siblings('input[type="checkbox"]');
-          'false' == toggle ? (selection.attr('checked', !0), $(this).attr('toggle', !0))  : 'true' == toggle && (selection.attr('checked', !1), $(this).attr('toggle', !1))
+          'false' == toggle ? (selection.prop('checked', !0), $(this).attr('toggle', !0))  : 'true' == toggle && (selection.prop('checked', !1), $(this).attr('toggle', !1))
         }), k.modul.massforward)) {
           var messageDetails = function (id) {
             return $.ajax({
@@ -5154,7 +5150,7 @@ var cachedTable = $('table.borderlist').eq(2);
             var selection = $.kMp3('loadKey', 'kMp3_selection');
             $('#kMp3_loadSelection').bind('click', function () {
               for (var i in selection) selection.hasOwnProperty(i) && $('table[class*="borderlist"]').eq(3).find('td[class*="marked_group"]').parent().find('td:first > a[href*="' + selection[i] + '"]').each(function () {
-                $(this).siblings('input').attr('checked', 'true'),
+                $(this).siblings('input').prop('checked', true),
                 $(this).parent().parent().find('td[class*="marked_group"]').eq(1).find('span').removeClass('click removeall')
               })
             }),
@@ -5167,7 +5163,7 @@ var cachedTable = $('table.borderlist').eq(2);
           $('span[class*="removeall"]').bind('click', function () {
             var villageId = $(this).attr('villageId');
             $('table[class*="borderlist"]').eq(3).find('td[class*="marked_group"]').parent().find('td:first > a[href*="' + villageId + '"]').each(function () {
-              $(this).siblings('input').attr('checked', 'true'),
+              $(this).siblings('input').prop('checked', true),
               $(this).parent().parent().find('td[class*="marked_group"]').eq(1).find('span').removeClass('click removeall')
             }),
             selection.push(villageId)
@@ -5211,10 +5207,10 @@ var cachedTable = $('table.borderlist').eq(2);
                 var td = $(this).find('td'),
                 target = td.eq(1).find('a').eq(1).html(),
                 link = td.eq(1).html(),
-                barracks = td.eq(2).find('a').prop('href');
+                barracks = td.eq(2).find('a').prop('href'),
                 arrival = td.eq(3).text(),
                 jump = '#' + $(this).prop('id'),
-                isSnob = 0 != td.eq(14).text(),
+                isSnob = 0 != td.eq(14).text();
                 object[target] ? (object[target].count += 1, isSnob && (object[target].snob += 1, '' == object[target].snobf && (object[target].snobf = arrival, object[target].snobj = jump)), object[target].last = arrival, object[target].llink = barracks)  : object[target] = {
                   count: 1,
                   snob: isSnob ? 1 : 0,
@@ -5237,8 +5233,8 @@ var cachedTable = $('table.borderlist').eq(2);
             0 == $('#kMp3_sort_attack_overview').length ? table.before('<table class="borderlist" style="width:820px;" id="kMp3_sort_attack_overview"><tr><th>' + l.target + '</th><th>' + l.amount + '</th><th>' + l.arrival + '</th><th>' + l.arrival + '</th></tr></table><br />')  : $('#kMp3_sort_attack_overview').find('tr:gt(1)').remove(),
             $('#kMp3_sort_attack_overview').append(create_overview(sorted)).on('click', '.jump', function () {
               var row = $(this).closest('tr'),
-              first = row.find('.jump:last').data('href');
-              amount = row.find('.count').text(),
+              first = row.find('.jump:last').data('href'),
+              amount = row.find('.count').text();
               table.find('td.kMp3_used').removeClass('kMp3_used'),
               $(first).prev().nextAll('tr:lt(' + amount + ')').find('td').addClass('kMp3_used')
             })
@@ -5337,13 +5333,13 @@ var cachedTable = $('table.borderlist').eq(2);
               }
             })
           }
-        } else identifyActiveTab('s=overview_villages&m=9') && ($('.kMp3_multiselect_opener').live('click', function () {
+        } else identifyActiveTab('s=overview_villages&m=9') && ($(document).on('click', '.kMp3_multiselect_opener', function () {
           var div = $(this).siblings('div.kMp3_multiselect');
           $('div.kMp3_multiselect_open').each(function () {
             $(this).removeClass('kMp3_multiselect_open')
           }),
           div.toggleClass('kMp3_multiselect_open')
-        }), $('.checkbox').live('change', function () {
+        }), $(document).on('change', '.checkbox', function () {
           var form = $(this).parent(),
           count = form.find('.checkbox:checked').length,
           siblings = form.parent().parent().siblings();
@@ -5414,9 +5410,9 @@ var cachedTable = $('table.borderlist').eq(2);
           $('input[id*="start"], input[id*="target"]').kMp3('multiCheckBoxes', source.concat(target)),
           $('input[type*="submit"]').click()
         } else if (page.match('&inta=calculate')) {
-          var time = $.kMp3('deleteKey', 'time');
+          var time = $.kMp3('deleteKey', 'time'),
           starttime = $.kMp3('deleteKey', 'starttime'),
-          currenttime = (new Date).getTime(),
+          currenttime = (new Date).getTime();
           time -= Math.floor((currenttime - starttime) / 1000),
           time = 0 >= time ? 0 : time,
           time = $.kMp3('prettyTime', time),
@@ -5441,4 +5437,10 @@ var cachedTable = $('table.borderlist').eq(2);
   injectCss.appendChild(document.createTextNode(css)),
   h.appendChild(injectCss);
   var modules = kMp3.module;
-  for (var module in modules) modules.hasOwnProperty(module) && modules[module].matcher && modules[module].fn();
+  for (var module in modules) if (modules.hasOwnProperty(module) && modules[module].matcher) {
+    try {
+      modules[module].fn()
+    } catch (e) {
+      console.error('kMp3 module "' + module + '" failed:', e)
+    }
+  }
